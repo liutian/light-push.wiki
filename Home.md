@@ -6,3 +6,8 @@
 - 当客户端下线时会向业务服务器发送请求并将客户端的cookie信息和http query提供给业务服务器
 > 客户端的cookie信息指的是客户端和服务器进行握手时所发送的http请求中的cookie信息
 > http query 信息指的是客户端和服务器进行握手时所发送的http请求中的链接参数: `http://host:21314/<namespace>?[userid]=u001&uuid=edgw453&[platform]=ios` 中 `?` 后面的信息
+
+### IOS APNS推送
+- 用户如果禁用通知权限, APP是无法获取token的.
+- 根据IOS版本的不同, 卸载重装APP, token可能变, 也可能不变. 用户升级/重装操作系统, 也可能会变. 所以每次启动APP, 都需要重新上报token,才能保证APNS推送到达ios设备
+- 调用APNS推送, 对于已经卸载APP或者禁用通知的用户, APNS是不会有特殊返回值的.
